@@ -1,0 +1,59 @@
+diff --git a/open_manipulator_x_description/ros2_control/open_manipulator_x_system.ros2_control.xacro b/open_manipulator_x_description/ros2_control/open_manipulator_x_system.ros2_control.xacro
+index 0da7cbe..3d43a2b 100644
+--- a/open_manipulator_x_description/ros2_control/open_manipulator_x_system.ros2_control.xacro
++++ b/open_manipulator_x_description/ros2_control/open_manipulator_x_system.ros2_control.xacro
+@@ -183,7 +183,7 @@
+         <command_interface name="Goal Position"/>
+         <state_interface name="Present Position"/>
+         <state_interface name="Present Velocity"/>
+-        <state_interface name="Present Current"/>
++        <!-- <state_interface name="Present Current"/> -->
+         <state_interface name="Torque Enable"/>
+         <state_interface name="Present Input Voltage"/>
+         <param name="Return Delay Time">0</param>
+diff --git a/open_manipulator_x_moveit_config/config/kinematics.yaml b/open_manipulator_x_moveit_config/config/kinematics.yaml
+index 0f40b29..596dcf6 100644
+--- a/open_manipulator_x_moveit_config/config/kinematics.yaml
++++ b/open_manipulator_x_moveit_config/config/kinematics.yaml
+@@ -1,6 +1,6 @@
+ arm:
+   kinematics_solver: lma_kinematics_plugin/LMAKinematicsPlugin
+-  kinematics_solver_search_resolution: 0.005
+-  kinematics_solver_timeout: 0.05
+-  kinematics_solver_attempts: 3
+-  position_only_ik: True
++  kinematics_solver_search_resolution: 0.003
++  kinematics_solver_timeout: 0.1
++  kinematics_solver_attempts: 5
++  position_only_ik: False
+diff --git a/open_manipulator_x_moveit_config/config/moveit_servo.yaml b/open_manipulator_x_moveit_config/config/moveit_servo.yaml
+index 317f68a..45dd586 100644
+--- a/open_manipulator_x_moveit_config/config/moveit_servo.yaml
++++ b/open_manipulator_x_moveit_config/config/moveit_servo.yaml
+@@ -7,14 +7,14 @@
+ command_in_type: "unitless" # "unitless"> in the range [-1:1], as if from joystick. "speed_units"> cmds are in m/s and rad/s
+ scale:
+   # Scale parameters are only used if command_in_type=="unitless"
+-  linear:  0.4  # Max linear velocity. Meters per publish_period. Unit is [m/s]. Only used for Cartesian commands.
++  linear:  0.7  # Max linear velocity. Meters per publish_period. Unit is [m/s]. Only used for Cartesian commands.
+   rotational:  0.8 # Max angular velocity. Rads per publish_period. Unit is [rad/s]. Only used for Cartesian commands.
+   # Max joint angular/linear velocity. Rads or Meters per publish period. Only used for joint commands on joint_command_in_topic.
+   joint: 0.5
+ 
+ ## Properties of outgoing commands
+-publish_period: 0.034  # 1/Nominal publish rate [seconds]
+-low_latency_mode: false  # Set this to true to publish as soon as an incoming Twist command is received (publish_period is ignored)
++publish_period: 0.01  # 1/Nominal publish rate [seconds]
++low_latency_mode: true  # Set this to true to publish as soon as an incoming Twist command is received (publish_period is ignored)
+ 
+ # What type of topic does your robot driver expect?
+ # Currently supported are std_msgs/Float64MultiArray or trajectory_msgs/JointTrajectory
+@@ -43,7 +43,7 @@ incoming_command_timeout:  0.1  # Stop servoing if X seconds elapse without a ne
+ num_outgoing_halt_msgs_to_publish: 4
+ 
+ ## Configure handling of singularities and joint limits
+-lower_singularity_threshold:  17.0  # Start decelerating when the condition number hits this (close to singularity)
++lower_singularity_threshold:  15.0  # Start decelerating when the condition number hits this (close to singularity)
+ hard_stop_singularity_threshold: 30.0 # Stop when the condition number hits this
+ joint_limit_margin: 0.1 # added as a buffer to joint limits [radians]. If moving quickly, make this larger.
+ 

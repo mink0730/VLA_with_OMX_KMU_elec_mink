@@ -1,0 +1,13 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.hdf5
+vla_runtime/
+
+# vcs import 로 받는 ROBOTIS 패키지
+src/DynamixelSDK/
+src/dynamixel_hardware_interface/
+src/dynamixel_interfaces/
+src/open_manipulator/

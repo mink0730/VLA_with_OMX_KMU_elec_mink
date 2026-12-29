@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>vla_bridge_pkg</name>
+  <version>0.0.0</version>
+  <description>ROS 2 bridge between OpenVLA-OFT inference server and OpenMANIPULATOR-X</description>
+  <maintainer email="mink0730@users.noreply.github.com">Minkyu Kim</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- 이 패키지는 파이썬(ament_python) 빌드 -->
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <!-- 런타임에 실제로 필요한 의존성들 -->
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>control_msgs</exec_depend>
+  <!-- [변경사항] moveit_commander 의존성 제거: MoveIt 서비스/액션을 직접 사용하므로 불필요 -->
+  <exec_depend>moveit_msgs</exec_depend>
+  <exec_depend>trajectory_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- NumPy for Jacobian IK solver -->
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>shape_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>open_manipulator_x_moveit_config</exec_depend>
+  <exec_depend>python3-h5py</exec_depend>
+  <exec_depend>python3-websockets</exec_depend>
+  <!-- legacy/path_trjectory.py -->
+  <exec_depend>tf_transformations</exec_depend>
+
+  <!-- (선택) 테스트 도구들 -->
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

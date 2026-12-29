@@ -1,0 +1,17 @@
+repositories:
+  DynamixelSDK:
+    type: git
+    url: https://github.com/ROBOTIS-GIT/DynamixelSDK.git
+    version: b5dd448848fabea636bea559653b1da0e671385a
+  dynamixel_hardware_interface:
+    type: git
+    url: https://github.com/ROBOTIS-GIT/dynamixel_hardware_interface.git
+    version: c566176c7950b3c7ea2e11e6d16c8bdd9c773444
+  dynamixel_interfaces:
+    type: git
+    url: https://github.com/ROBOTIS-GIT/dynamixel_interfaces.git
+    version: 9e2ea841be6396ce820e9c1545d9487c42879158
+  open_manipulator:
+    type: git
+    url: https://github.com/ROBOTIS-GIT/open_manipulator.git
+    version: 84b68b219a0fa30b223ad7e3c268d1f11fa43577
